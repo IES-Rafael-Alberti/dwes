@@ -26,7 +26,16 @@ funcional (Boot 4.0.5); no se abre como punto de partida del code-along.
   migración V4, restricciones y edición mediante PUT/PATCH.
 - [PostgreSQL y consultas JPA en bshipAlong](01-construccion/08-postgresql-y-consultas-bshipalong.md):
   conexión a PostgreSQL, migraciones Flyway y primeras consultas de repositorio.
+- [Filtros, orden y paginación en el repositorio](01-construccion/09-filtros-orden-y-paginacion-bshipalong.md).
+- [Contrato HTTP paginado](01-construccion/10-contrato-http-paginado-bshipalong.md):
+  evolución explícita del listado de array a objeto paginado.
+- [Proyecciones y carga de datos](01-construccion/11-proyecciones-y-carga-bshipalong.md):
+  lectura resumida independiente del contrato HTTP.
 - Otros tramos posteriores: adaptación progresiva según el avance real del aula.
+
+**Clientes para practicar:** [Peticiones de bshipAlong con HTTPie e Insomnia](../../bshipalong-client/README.md).
+Incluyen el recorrido del juego y PUT/PATCH del checkpoint actual de aula;
+no presuponen autenticación ni que el listado ya esté paginado.
 
 **Tareas:** Mini Tasks es **individual**; después Book Catalog y Gestión de
 eventos son **en grupo**. Se trabaja una tarea cada vez y su avance se indica al

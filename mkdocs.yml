@@ -81,6 +81,7 @@ exclude_docs: |
   *.p12
   *.gift
   *.json
+  !ud02a-spring-boot/02-ejemplos/bshipalong-client/insomnia-bshipalong.json
   *.gitignore
   *.gitattributes
   *.png

@@ -1,0 +1,243 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-19T00:00:00.000Z",
+  "__export_source": "bshipAlong-client",
+  "resources": [
+    {
+      "_id": "wrk_bshipalong",
+      "_type": "workspace",
+      "name": "BshipAlong API",
+      "description": "API REST de BshipAlong — Spring Boot",
+      "parentId": null,
+      "scope": "collection"
+    },
+    {
+      "_id": "env_bshipalong",
+      "_type": "environment",
+      "parentId": "wrk_bshipalong",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "game_id": "REPLACE_WITH_GAME_ID",
+        "ship_id": "REPLACE_WITH_SHIP_ID"
+      }
+    },
+    {
+      "_id": "grp_games",
+      "_type": "request_group",
+      "parentId": "wrk_bshipalong",
+      "name": "Partidas — lectura y creación",
+      "description": "Consultar, crear y obtener partidas",
+      "metaSortKey": -100
+    },
+    {
+      "_id": "grp_ships",
+      "_type": "request_group",
+      "parentId": "wrk_bshipalong",
+      "name": "Barcos — actualizaciones",
+      "description": "Colocación y edición de barcos antes del primer ataque",
+      "metaSortKey": -90
+    },
+    {
+      "_id": "grp_attacks",
+      "_type": "request_group",
+      "parentId": "wrk_bshipalong",
+      "name": "Ataques",
+      "description": "Probar fallos, impactos y hundimientos",
+      "metaSortKey": -80
+    },
+    {
+      "_id": "grp_cancel",
+      "_type": "request_group",
+      "parentId": "wrk_bshipalong",
+      "name": "Cancelación",
+      "description": "Advertencia: cancelar una partida es destructivo; usa una partida separada",
+      "metaSortKey": -70
+    },
+    {
+      "_type": "request",
+      "_id": "req_list",
+      "parentId": "grp_games",
+      "name": "Listar partidas",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/games",
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -100
+    },
+    {
+      "_type": "request",
+      "_id": "req_pending",
+      "parentId": "grp_games",
+      "name": "Listar partidas pendientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/games?status=PENDING",
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -90
+    },
+    {
+      "_type": "request",
+      "_id": "req_create",
+      "parentId": "grp_games",
+      "name": "Crear partida (tablero 10)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/games",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"boardSize\": 10\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -80
+    },
+    {
+      "_type": "request",
+      "_id": "req_get",
+      "parentId": "grp_games",
+      "name": "Obtener partida",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}",
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -70
+    },
+    {
+      "_type": "request",
+      "_id": "req_place",
+      "parentId": "grp_ships",
+      "name": "Colocar barco Patrol",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}/ships",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"shipName\": \"Patrol\",\n  \"length\": 2,\n  \"startX\": 1,\n  \"startY\": 1,\n  \"isHorizontal\": true\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -100
+    },
+    {
+      "_type": "request",
+      "_id": "req_put",
+      "parentId": "grp_ships",
+      "name": "Reemplazar barco PatrolRenamed",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}/ships/{{ _.ship_id }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"shipName\": \"PatrolRenamed\",\n  \"length\": 2,\n  \"startX\": 1,\n  \"startY\": 1,\n  \"isHorizontal\": true\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -90
+    },
+    {
+      "_type": "request",
+      "_id": "req_patch",
+      "parentId": "grp_ships",
+      "name": "Modificar nombre a Scout",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}/ships/{{ _.ship_id }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"shipName\": \"Scout\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -80
+    },
+    {
+      "_type": "request",
+      "_id": "req_miss",
+      "parentId": "grp_attacks",
+      "name": "Atacar (fallo 0,0)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}/attacks",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"x\": 0,\n  \"y\": 0\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -100
+    },
+    {
+      "_type": "request",
+      "_id": "req_hit",
+      "parentId": "grp_attacks",
+      "name": "Atacar (impacto 1,1)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}/attacks",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"x\": 1,\n  \"y\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -90
+    },
+    {
+      "_type": "request",
+      "_id": "req_sink",
+      "parentId": "grp_attacks",
+      "name": "Atacar (hundimiento 2,1)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}/attacks",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"x\": 2,\n  \"y\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -80
+    },
+    {
+      "_type": "request",
+      "_id": "req_cancel",
+      "parentId": "grp_cancel",
+      "name": "Cancelar partida (destructivo)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}",
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -100
+    }
+  ]
+}
