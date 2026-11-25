@@ -1,5 +1,12 @@
 # Ejercicio 03 — Seguridad JWT en API de Gestión de Eventos
 
+> **Primera toma de contacto:** por ahora solo se propone arrancar el starter,
+> ejecutar sus pruebas y explorar el listado paginado siguiendo el
+> [README del proyecto inicial](recursos/GestionEventos/README.md). No es una
+> entrega evaluable ni activa los requisitos de seguridad descritos abajo.
+> Para practicar cómo se conserva el historial y los datos al cambiar el
+> esquema, consulta la [guía de migraciones con Flyway](recursos/GestionEventos/MIGRACIONES-FLYWAY.md).
+
 ## Objetivo
 
 Añadir autenticación y autorización JWT a una API REST de gestión de eventos existente (Spring Boot), preparándola para ser consumida desde un cliente Angular. Implementar registro de usuarios, login JWT, control de acceso por roles y CORS.
@@ -23,13 +30,21 @@ Añadir autenticación y autorización JWT a una API REST de gestión de eventos
    endpoints de autenticación y del slice, esquemas, respuestas de error y
    seguridad JWT; contrastarlo con pruebas MockMvc.
 
-Para la persistencia, añade `org.flywaydb:flyway-core` y el módulo Flyway del
-motor elegido. Las migraciones se guardan en `src/main/resources/db/migration`
+El starter ya incluye `spring-boot-starter-flyway` y el módulo de Flyway para
+PostgreSQL, pero aún no tiene una migración inicial. Las migraciones se guardan
+en `src/main/resources/db/migration`
 con nombres como `V1__esquema_inicial.sql` y `V2__slice_grupo.sql`; los datos
 exclusivos de prueba van en `src/test/resources/db/migration`. El perfil de
 producción debe validar el esquema migrado o no modificarlo, nunca crear tablas
 automáticamente. El contrato se versiona junto al código, no se sustituye por
 capturas de Swagger UI.
+
+Antes de diseñar la migración real, completa el laboratorio de la guía de
+Flyway. Es el mismo principio que se prueba en
+[Battleship 04b, § 8.1](../../02-ejemplos/battleship/docs/01-construccion/04b-reglas-de-negocio.md#81-comprobar-también-una-base-que-ya-tiene-datos):
+crear el esquema anterior, guardar datos, actualizar y comprobar que se conservan.
+El [apunte de integridad, § 6](../../01-documentacion/04-persistencia/bloque-a/02-integridad-migraciones-y-pruebas.md#6-evolucionar-el-esquema-con-flyway)
+explica cómo trasladar este criterio a restricciones sobre datos existentes.
 
 ## Entregables
 
