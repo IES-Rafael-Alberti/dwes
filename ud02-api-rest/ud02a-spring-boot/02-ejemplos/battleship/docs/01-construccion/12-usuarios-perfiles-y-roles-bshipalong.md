@@ -92,25 +92,34 @@ Primero prepararemos también el tipo `AppRole` porque la cuenta lo utiliza en
 su conjunto de roles. Esto es preparación estructural; la relación N:M y su
 comprobación se explican en el apartado 4. No se incorporan reglas de seguridad.
 
+Como en el resto de la demo, usamos Lombok para evitar código repetitivo.
+`@Getter` genera los getters y `@NoArgsConstructor(access = AccessLevel.PROTECTED)`
+genera el constructor sin argumentos que necesita JPA. Los constructores con
+argumentos y los métodos `addRole` y `removeRole` siguen escritos a mano.
+No usamos `@Setter` a nivel de clase ni `@Data`: no queremos permitir que se
+sustituyan las relaciones ni incluirlas en la igualdad generada.
+
 **Archivo:** `src/main/java/es/daw2a/bshipalong/domain/AppRole.java`
 
 ```java
 package es.daw2a.bshipalong.domain;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "app_role")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class AppRole {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(nullable = false, length = 40)
     private String name;
 
-    protected AppRole() {}
     public AppRole(String name) { this.name = name; }
-    public Long getId() { return id; }
-    public String getName() { return name; }
 }
 ```
 
@@ -120,11 +129,17 @@ public class AppRole {
 package es.daw2a.bshipalong.domain;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 @Table(name = "app_user")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class AppUser {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -137,11 +152,8 @@ public class AppUser {
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<AppRole> roles = new HashSet<>();
 
-    protected AppUser() {}
     public AppUser(String username) { this.username = username; }
-    public Long getId() { return id; }
-    public String getUsername() { return username; }
-    public Set<AppRole> getRoles() { return roles; }
+
     public void addRole(AppRole role) { roles.add(role); }
     public void removeRole(AppRole role) { roles.remove(role); }
 }
@@ -153,9 +165,14 @@ public class AppUser {
 package es.daw2a.bshipalong.domain;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "user_profile")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class UserProfile {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -165,14 +182,10 @@ public class UserProfile {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private AppUser user;
 
-    protected UserProfile() {}
     public UserProfile(AppUser user, String displayName) {
         this.user = user;
         this.displayName = displayName;
     }
-    public Long getId() { return id; }
-    public String getDisplayName() { return displayName; }
-    public AppUser getUser() { return user; }
 }
 ```
 
