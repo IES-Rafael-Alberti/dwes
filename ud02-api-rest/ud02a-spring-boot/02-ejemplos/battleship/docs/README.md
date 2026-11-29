@@ -31,6 +31,9 @@ funcional (Boot 4.0.5); no se abre como punto de partida del code-along.
   evolución explícita del listado de array a objeto paginado.
 - [Proyecciones y carga de datos](01-construccion/11-proyecciones-y-carga-bshipalong.md):
   lectura resumida independiente del contrato HTTP.
+- [Login y JWT en bshipAlong](01-construccion/15-login-jwt-bshipalong.md):
+  credenciales, token y filtros; no implementa todavía permisos por rol ni
+  privacidad multijugador.
 - Otros tramos posteriores: adaptación progresiva según el avance real del aula.
 
 **Clientes para practicar:** [Peticiones de bshipAlong con HTTPie e Insomnia](../../bshipalong-client/README.md).
