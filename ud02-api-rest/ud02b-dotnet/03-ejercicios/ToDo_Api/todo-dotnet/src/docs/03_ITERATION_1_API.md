@@ -1,6 +1,6 @@
 # docs/03_ITERATION_1_API.md
 
-## Iteracion 1 — API REST de tareas
+## Iteración 1 — API REST de tareas
 
 ### Modelo `TodoTask`
 Campos principales:

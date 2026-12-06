@@ -63,6 +63,14 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 // Construye la app con todo lo registrado.
 var app = builder.Build();
 
+// Crear o actualizar el esquema de la base de datos al arrancar.
+// Así el proyecto funciona tras clonarlo sin ejecutar migraciones a mano.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<TodoDbContext>();
+    await db.Database.MigrateAsync();
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

@@ -1,6 +1,6 @@
 # docs/02_ITERATION_1_FRONTEND.md
 
-## Frontend minimo (HTML + JS + CSS)
+## Frontend mínimo (HTML + JS + CSS)
 
 El frontend se sirve desde `wwwroot` como archivos estaticos.
 

@@ -1,6 +1,6 @@
 # docs/06_ITERATION_3_OWNERSHIP.md
 
-## Iteracion 3 — Propiedad de tareas
+## Iteración 3 — Propiedad de tareas
 
 ### Objetivo
 Restringir el acceso a tareas para que **cada usuario solo vea y modifique las suyas**.
@@ -17,15 +17,15 @@ Restringir el acceso a tareas para que **cada usuario solo vea y modifique las s
 
 ---
 
-## Decisiones de diseno
+## Decisiones de diseño
 
-- La validacion de propiedad se hace en **Service**, no en Controller.
+- La validación de propiedad se hace en **Service**, no en Controller.
 - El controlador solo obtiene el `userId` desde el token y delega.
-- No se implementan roles todavia (eso es Iteracion 4).
+- No se implementan roles todavía (eso es Iteración 4).
 
 ---
 
-## Cambios previstos en codigo
+## Cambios previstos en código
 
 ### Service
 - `TasksService` debe filtrar por `userId`.
@@ -33,7 +33,7 @@ Restringir el acceso a tareas para que **cada usuario solo vea y modifique las s
 
 ### Repository
 - Nuevo metodo `GetAllByUser(int userId, TaskStatus? status)`.
-- Nuevo metodo `GetByIdForUser(int id, int userId)` o verificacion en servicio.
+- Nuevo metodo `GetByIdForUser(int id, int userId)` o verificación en servicio.
 
 ### Controller
 - Extraer `userId` desde claims (`sub`).
@@ -49,7 +49,7 @@ Restringir el acceso a tareas para que **cada usuario solo vea y modifique las s
 
 ---
 
-## Pruebas minimas (manuales)
+## Pruebas mínimas (manuales)
 
 1. Usuario A crea tarea.
 2. Usuario B intenta leerla → `403`.
@@ -58,9 +58,9 @@ Restringir el acceso a tareas para que **cada usuario solo vea y modifique las s
 
 ---
 
-## Checklist (Iteracion 3)
+## Checklist (Iteración 3)
 
-### Por hacer (codigo)
+### Por hacer (código)
 - [x] Ajustar repositorio para filtrar por usuario.
 - [x] Ajustar servicio para validar propiedad.
 - [x] Ajustar controlador para pasar `userId`.
@@ -69,5 +69,5 @@ Restringir el acceso a tareas para que **cada usuario solo vea y modifique las s
 - [x] Tests de acceso a tareas propias.
 - [x] Tests de acceso a tareas ajenas → `403`.
 
-### Por hacer (documentacion)
+### Por hacer (documentación)
 - [x] Añadir pruebas de propiedad en `docs/04_API_TESTING.md`.

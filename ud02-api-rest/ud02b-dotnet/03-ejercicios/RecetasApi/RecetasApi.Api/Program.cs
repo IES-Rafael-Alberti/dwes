@@ -1,8 +1,5 @@
 using RecetasApi.Api.Infrastructure;
 using Microsoft.EntityFrameworkCore;
-using RecetasApi.Api.Infrastructure;
-
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +21,14 @@ builder.Services.AddDbContext<RecetasDbContext>(opt =>
     opt.UseSqlite(builder.Configuration.GetConnectionString("RecetasDb")));
 
 var app = builder.Build();
+
+// Crear o actualizar el esquema de la base de datos al arrancar.
+// Así el proyecto funciona tras clonarlo sin ejecutar migraciones a mano.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<RecetasDbContext>();
+    await db.Database.MigrateAsync();
+}
 
 
 if (app.Environment.IsDevelopment())

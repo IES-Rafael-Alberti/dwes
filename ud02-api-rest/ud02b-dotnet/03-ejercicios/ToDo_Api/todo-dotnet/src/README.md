@@ -22,21 +22,23 @@ La verificación esperada es de 26 pruebas superadas. La aplicación expone el
 frontend en la URL indicada por `dotnet run` y Swagger en `/swagger` cuando se
 ejecuta en modo desarrollo.
 
-## Estructura basica
+## Estructura básica
 
-- `TodoApi/Program.cs`: arranque de la aplicacion y registro de dependencias.
+- `TodoApi/Program.cs`: arranque de la aplicación y registro de dependencias.
+  Al arrancar, `Program.cs` ejecuta las migraciones de EF Core, así que la base
+  de datos `todo.db` se crea sola y no hay que preparar nada a mano.
 - `TodoApi/Controllers/TasksController.cs`: endpoints HTTP (GET/POST/PUT/DELETE).
 - `TodoApi/Services/`: reglas de negocio y mapeo entre modelos y DTOs.
 - `TodoApi/Repositories/`: acceso a datos mediante EF Core y SQLite.
 - `TodoApi/Models/`: modelos internos del servidor.
 - `TodoApi/DTOs/`: objetos que viajan por la API.
-- `TodoApi/wwwroot/`: HTML/CSS/JS estaticos servidos por el servidor.
+- `TodoApi/wwwroot/`: HTML/CSS/JS estáticos servidos por el servidor.
 
-## Flujo de una peticion
+## Flujo de una petición
 
-1) El navegador o cliente HTTP hace una peticion a `/api/tasks`.
-2) El controlador recibe la peticion y llama al servicio.
-3) El servicio aplica la logica y pide datos al repositorio.
+1) El navegador o cliente HTTP hace una petición a `/api/tasks`.
+2) El controlador recibe la petición y llama al servicio.
+3) El servicio aplica la lógica y pide datos al repositorio.
 4) El repositorio consulta SQLite mediante EF Core.
 5) El servicio convierte el modelo interno a un DTO de salida.
 6) El controlador devuelve la respuesta HTTP.

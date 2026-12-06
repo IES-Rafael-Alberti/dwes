@@ -32,7 +32,18 @@ Reglas:
 - Una receta con muchos likes, borrada por su autor, pasa a **histórico** (consultable y copiable, pero solo lectura).
 - Un usuario puede **copiar** una receta ajena. El título de la copia indicará el origen.
 
-La autenticación real mediante **JWT y roles** se incluye en el **Apéndice 4**, sin afectar al núcleo del proyecto.
+La autenticación real mediante **JWT y roles** no forma parte de este proyecto:
+se estudia en el proyecto **TodoApi** (`ud02b-dotnet/03-ejercicios/ToDo_Api/todo-dotnet/`).
+
+> **Nota sobre el código del repositorio.** Esta guía construye el proyecto por
+> etapas didácticas (primero in-memory, luego EF Core en el Apéndice 3), con una
+> organización de carpetas y nombres propios del recorrido (por ejemplo
+> `Models/`, `Data/`, `Repositories/`). El código final del repositorio
+> (`RecetasApi.Api/`) usa otra organización: `Domain/` (entidades),
+> `Infrastructure/` (DbContext y repositorios), `Contracts/` (DTOs) y
+> `Mapping/`, con un único `EfRecetasRepository` y la clave de conexión
+> `RecetasDb` de `appsettings.json`. Compara las ideas de la guía con esa
+> estructura real cuando examines el código.
 
 ---
 
@@ -467,7 +478,9 @@ public class RecetasController : ControllerBase
         }
 
         if (!string.Equals(existing.Autor, autor, StringComparison.OrdinalIgnoreCase))
-            return Forbid();
+            // 403 directo: Forbid() necesita esquemas de autenticación,
+            // que este proyecto no registra (sin auth real).
+            return StatusCode(StatusCodes.Status403Forbidden);
 
         request.ApplyTo(existing);
         _repo.Update(existing);
@@ -485,7 +498,7 @@ public class RecetasController : ControllerBase
         if (existing is null) return NotFound();
 
         if (!string.Equals(existing.Autor, autor, StringComparison.OrdinalIgnoreCase))
-            return Forbid();
+            return StatusCode(StatusCodes.Status403Forbidden);
 
         if (existing.EsHistorica)
         {
@@ -622,7 +635,7 @@ public class RecetasController : ControllerBase
         if (comentario is null || comentario.RecetaId != id) return NotFound();
 
         if (!string.Equals(comentario.Autor, usuario, StringComparison.OrdinalIgnoreCase))
-            return Forbid();
+            return StatusCode(StatusCodes.Status403Forbidden);
 
         _comentarios.Delete(comentario);
         return NoContent();
@@ -675,7 +688,7 @@ public class RecetasController : ControllerBase
         }
 
         if (!string.Equals(receta.Autor, usuario, StringComparison.OrdinalIgnoreCase))
-            return Forbid();
+            return StatusCode(StatusCodes.Status403Forbidden);
 
         if (receta.RecetaOriginalId is null)
         {
@@ -975,6 +988,11 @@ dotnet tool install --global dotnet-ef
 
 En desarrollo prevalece `appsettings.Development.json`.
 
+> En el código del repositorio la clave de conexión se llama `RecetasDb` y
+> `Program.cs` la lee con `GetConnectionString("RecetasDb")`; si sigues esta
+> guía desde cero puedes usar `Default` mientras uses el mismo nombre en ambos
+> sitios.
+
 ### A3.3 `DbContext`
 
 `Data/RecetasDbContext.cs`
@@ -1222,274 +1240,14 @@ Nota sobre MongoDB: no se integra con EF Core como ORM relacional. Se usa `Mongo
 
 ---
 
-## Apéndice 4 — JWT y autorizaciones (docente, sencillo y funcional)
-
-Este apéndice añade autenticación JWT para emitir tokens y aplicar autorización/roles, sin Identity.
-
-### A4.1 Paquetes
-
-```bash
-dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer
-dotnet add package System.IdentityModel.Tokens.Jwt
-```
-
-### A4.2 Configuración `appsettings.json`
-
-```json
-{
-  "Jwt": {
-    "Issuer": "RecetasApi",
-    "Audience": "RecetasApi",
-    "Key": "CAMBIA_ESTA_CLAVE_POR_UNA_LARGA_Y_SEGURA_MIN_32_CHARS",
-    "ExpiresMinutes": 120
-  }
-}
-```
-
-### A4.3 Clases de soporte
-
-`Security/JwtOptions.cs`
-
-```csharp
-namespace RecetasApi.Api.Security;
-
-public class JwtOptions
-{
-    public string Issuer { get; set; } = string.Empty;
-    public string Audience { get; set; } = string.Empty;
-    public string Key { get; set; } = string.Empty;
-    public int ExpiresMinutes { get; set; } = 120;
-}
-```
-
-`Security/TokenService.cs`
-
-```csharp
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-
-namespace RecetasApi.Api.Security;
-
-public class TokenService
-{
-    private readonly JwtOptions _opt;
-
-    public TokenService(IOptions<JwtOptions> options)
-    {
-        _opt = options.Value;
-    }
-
-    public string CreateToken(string username, string role)
-    {
-        var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.Name, username),
-            new Claim(ClaimTypes.Role, role)
-        };
-
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_opt.Key));
-        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-        var token = new JwtSecurityToken(
-            issuer: _opt.Issuer,
-            audience: _opt.Audience,
-            claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(_opt.ExpiresMinutes),
-            signingCredentials: creds
-        );
-
-        return new JwtSecurityTokenHandler().WriteToken(token);
-    }
-}
-```
-
-### A4.4 Endpoint de login (usuarios hardcodeados)
-
-`Contracts/LoginRequest.cs`
-
-```csharp
-using System.ComponentModel.DataAnnotations;
-
-namespace RecetasApi.Api.Contracts;
-
-public record LoginRequest(
-    [Required] string Username,
-    [Required] string Password
-);
-```
-
-`Contracts/LoginResponse.cs`
-
-```csharp
-namespace RecetasApi.Api.Contracts;
-
-public record LoginResponse(
-    string Token,
-    string Username,
-    string Role
-);
-```
-
-`Controllers/AuthController.cs`
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using RecetasApi.Api.Contracts;
-using RecetasApi.Api.Security;
-
-namespace RecetasApi.Api.Controllers;
-
-[ApiController]
-[Route("api/[controller]")]
-public class AuthController : ControllerBase
-{
-    private readonly TokenService _tokens;
-
-    private static readonly Dictionary<string, (string Password, string Role)> Users = new()
-    {
-        ["alice"] = ("alice123", "User"),
-        ["bob"]   = ("bob123",   "User"),
-        ["admin"] = ("admin123", "Admin")
-    };
-
-    public AuthController(TokenService tokens)
-    {
-        _tokens = tokens;
-    }
-
-    [HttpPost("login")]
-    public ActionResult<LoginResponse> Login([FromBody] LoginRequest request)
-    {
-        if (!Users.TryGetValue(request.Username, out var data))
-            return Unauthorized(new { error = "LOGIN_INVALIDO", message = "Usuario o contraseña incorrectos." });
-
-        if (request.Password != data.Password)
-            return Unauthorized(new { error = "LOGIN_INVALIDO", message = "Usuario o contraseña incorrectos." });
-
-        var token = _tokens.CreateToken(request.Username, data.Role);
-        return Ok(new LoginResponse(token, request.Username, data.Role));
-    }
-}
-```
-
-### A4.5 Proteger endpoints y obtener el usuario
-
-Proteger todo el controlador:
-
-```csharp
-using Microsoft.AspNetCore.Authorization;
-
-[Authorize]
-public class RecetasController : ControllerBase
-{
-}
-```
-
-Para roles:
-
-```csharp
-[Authorize(Roles = "Admin")]
-[HttpGet("admin/ping")]
-public IActionResult AdminPing() => Ok(new { ok = true });
-```
-
-Si JWT está activo, sustituye `GetUsuario()` por:
-
-```csharp
-private string GetUsuario()
-{
-    return User.Identity?.Name ?? "demo";
-}
-```
-
-### A4.6 Probar JWT en Swagger
-
-1) Login:
-
-`POST /api/auth/login`
-
-```json
-{ "username": "alice", "password": "alice123" }
-```
-
-2) Copiar token.
-
-3) Swagger → **Authorize** → pegar:
-
-```
-Bearer <TOKEN>
-```
-
-4) Probar endpoints protegidos.
-
-### A4.7 `Program.cs` completo con JWT (bloque único)
-
-```csharp
-using System.Text;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using RecetasApi.Api.Repositories;
-using RecetasApi.Api.Security;
-
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddControllers();
-
-// Swagger UI
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
-// DI: repositorios (in-memory)
-builder.Services.AddSingleton<IRecetasRepository, RecetasInMemoryRepository>();
-builder.Services.AddSingleton<IComentariosRepository, ComentariosInMemoryRepository>();
-
-// JWT options + token service
-builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection("Jwt"));
-builder.Services.AddSingleton<TokenService>();
-
-var jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>()!;
-
-builder.Services
-    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = jwt.Issuer,
-            ValidAudience = jwt.Audience,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key))
-        };
-    });
-
-builder.Services.AddAuthorization();
-
-var app = builder.Build();
-
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
-
-app.UseHttpsRedirection();
-
-// IMPORTANTE: auth antes de MapControllers
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.MapControllers();
-app.Run();
-```
-
-### A4.8 Nota de seguridad (docente)
-
-- La clave JWT debe guardarse en **secret manager / variables de entorno** en producción.
-- En producción no se usan usuarios hardcodeados.
-- JWT suele integrarse con un IdP (Keycloak, Entra ID, Auth0) usando OAuth/OIDC.
+## Apéndice 4 — Autenticación (no incluida en este proyecto)
+
+Este proyecto **no implementa JWT ni roles**: el usuario se simula con el
+header HTTP `X-User` (y si no llega, se usa `demo`). Con ese header se prueban
+los usuarios distintos en creación, likes, comentarios y permisos, sin
+autenticación real.
+
+El mecanismo JWT completo (emisión de tokens, `[Authorize]`, roles y pruebas
+con `Authorization: Bearer`) se estudia en el proyecto **TodoApi**:
+`ud02b-dotnet/03-ejercicios/ToDo_Api/todo-dotnet/` (guías `src/docs/05_ITERATION_2_JWT.md`
+y `src/docs/07_ITERATION_4_ROLES.md`).

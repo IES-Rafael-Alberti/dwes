@@ -5,7 +5,7 @@
 
 ### Creación del proyecto
 ```bash
-dotnet new webapi -n TodoApi
+dotnet new webapi -n TodoApi --use-controllers
 cd TodoApi
 ```
 
@@ -49,7 +49,7 @@ mkdir todo-dotnet
 cd todo-dotnet
 
 dotnet new sln -n TodoDotNet
-dotnet new webapi -n TodoApi
+dotnet new webapi -n TodoApi --use-controllers
 dotnet sln add src/TodoApi/TodoApi.csproj
 ```
 
@@ -58,7 +58,7 @@ dotnet sln add src/TodoApi/TodoApi.csproj
 ```bash
 mkdir -p src
 cd src
-dotnet new webapi -n TodoApi
+dotnet new webapi -n TodoApi --use-controllers
 cd ..
 dotnet sln add src/TodoApi/TodoApi.csproj
 ```

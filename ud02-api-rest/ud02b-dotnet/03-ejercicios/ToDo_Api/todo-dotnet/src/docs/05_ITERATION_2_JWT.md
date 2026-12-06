@@ -1,9 +1,9 @@
 # docs/05_ITERATION_2_JWT.md
 
-## Iteracion 2 — Usuarios + Autenticacion JWT (sin Identity)
+## Iteración 2 — Usuarios + Autenticación JWT (sin Identity)
 
 ### Objetivo
-Incorporar usuarios y autenticacion **JWT** con impacto minimo en el codigo existente.
+Incorporar usuarios y autenticación **JWT** con impacto mínimo en el código existente.
 
 ### Alcance funcional
 - Entidad `User` persistida en SQLite.
@@ -14,11 +14,11 @@ Incorporar usuarios y autenticacion **JWT** con impacto minimo en el codigo exis
 - Proteger `/api/tasks` con `[Authorize]`.
 - Activar HTTPS en desarrollo.
 
-### Decisiones de diseno
-- **Sin ASP.NET Identity**: se implementa autenticacion sencilla para entender el flujo.
-- **JWT simple**: claims basicos (`sub`, `email`, `role`).
-- **Sin refresh tokens** en Iteracion 2.
-- **Logout**: se resuelve en cliente (borrando token). No hay revocacion en servidor.
+### Decisiones de diseño
+- **Sin ASP.NET Identity**: se implementa autenticación sencilla para entender el flujo.
+- **JWT simple**: claims básicos (`sub`, `email`, `role`).
+- **Sin refresh tokens** en Iteración 2.
+- **Logout**: se resuelve en cliente (borrando token). No hay revocación en servidor.
 
 ---
 
@@ -26,19 +26,19 @@ Incorporar usuarios y autenticacion **JWT** con impacto minimo en el codigo exis
 
 Campos:
 - `Id` (int, autoincrement)
-- `Username` (string, unico)
-- `Email` (string, unico)
+- `Username` (string, único)
+- `Email` (string, único)
 - `PasswordHash` (string)
 - `Role` (`User | Supervisor | Admin`)
-- `AvatarUrl` (string, opcional) **no se usa en Iteracion 2**
+- `AvatarUrl` (string, opcional) **no se usa en Iteración 2**
 
 Notas:
 - `PasswordHash` se calcula en servidor (no se guarda password en claro).
-- La validacion de `Email` y `Username` es minima (formato basico y unicidad).
+- La validación de `Email` y `Username` es mínima (formato básico y unicidad).
 
 ---
 
-## API de autenticacion
+## API de autenticación
 
 ### `POST /api/auth/register`
 Entrada:
@@ -59,7 +59,7 @@ Salida:
 ```
 
 Errores:
-- `400` datos invalidos
+- `400` datos inválidos
 - `409` email/username ya existe
 
 ### `POST /api/auth/login`
@@ -80,25 +80,25 @@ Salida:
 ```
 
 Errores:
-- `400` datos invalidos
+- `400` datos inválidos
 - `401` credenciales incorrectas
 
 ### `POST /api/auth/logout`
-- En Iteracion 2 es **logout cliente** (borrar token en frontend).
+- En Iteración 2 es **logout cliente** (borrar token en frontend).
 - El endpoint puede devolver `204 No Content` para dejar claro el flujo.
 
 ---
 
-## JWT (contenido minimo)
+## JWT (contenido mínimo)
 
 Claims recomendadas:
 - `sub`: id del usuario
 - `email`: email del usuario
 - `role`: rol del usuario
 
-Configuracion:
+Configuración:
 - `Issuer`, `Audience`, `SigningKey` en `appsettings.json`.
-- Duracion recomendada: 1h (`expiresIn = 3600`).
+- Duración recomendada: 1h (`expiresIn = 3600`).
 
 Ejemplo de `appsettings.json`:
 ```json
@@ -135,10 +135,10 @@ app.UseAuthorization();
 
 ---
 
-## Integracion con Tasks
+## Integración con Tasks
 
 - Se protege `TasksController` con `[Authorize]`.
-- En Iteracion 2 se añade `UserId` a `TodoTask` **pero no se restringe** el acceso por usuario.
+- En Iteración 2 se añade `UserId` a `TodoTask` **pero no se restringe** el acceso por usuario.
 - Al crear tareas, se asocia `UserId` con el usuario autenticado.
 
 ---
@@ -147,17 +147,17 @@ app.UseAuthorization();
 
 - Nueva tabla `Users`.
 - Columna `UserId` en `Tasks`.
-- Nueva migracion EF Core.
+- Nueva migración EF Core.
 
 ---
 
 ## Errores comunes
 
 - Olvidar activar `app.UseAuthentication()` antes de `UseAuthorization()`.
-- Configurar mal `Issuer`/`Audience` y romper validacion de tokens.
+- Configurar mal `Issuer`/`Audience` y romper validación de tokens.
 - Guardar password en claro (siempre hash).
 - No proteger `/api/tasks` y dejar la API abierta.
-- Usar un `SigningKey` corto o facil de adivinar.
+- Usar un `SigningKey` corto o fácil de adivinar.
 
 ---
 
@@ -178,7 +178,7 @@ app.UseAuthorization();
 
 ---
 
-## DTOs de autenticacion (propuesta)
+## DTOs de autenticación (propuesta)
 
 ### RegisterDto
 - `Username` (min 3)
@@ -195,22 +195,22 @@ app.UseAuthorization();
 
 ---
 
-## Validaciones minimas (propuesta)
+## Validaciones mínimas (propuesta)
 
 - `Username` requerido (min 3, max 50).
-- `Email` requerido (formato valido).
+- `Email` requerido (formato válido).
 - `Password` requerido (min 6).
 - Unicidad de `Email` y `Username` en base de datos.
 
 ---
 
-## Hashing de password (decidir en implementacion)
+## Hashing de password (decidir en implementación)
 
 Opciones posibles:
 - `PasswordHasher<T>` de `Microsoft.AspNetCore.Identity` (sin Identity completo).
 - `Rfc2898DeriveBytes` (PBKDF2) con salt.
 
-Se elegira una unica opcion al implementar para mantenerlo simple.
+Se elegirá una única opción al implementar para mantenerlo simple.
 
 ---
 
@@ -223,13 +223,13 @@ dotnet dev-certs https --trust
 
 ---
 
-## Frontend (plan minimo, si se hace en Iteracion 2)
+## Frontend (plan mínimo, si se hace en Iteración 2)
 
 - Formulario de login/registro.
 - Guardar token en `localStorage`.
 - Enviar `Authorization: Bearer <jwt>` en `fetch()`.
 - Boton logout → borrar token.
-- Toggle para activar/desactivar envio de token (demostracion de 401).
+- Toggle para activar/desactivar envio de token (demostración de 401).
 - Mostrar `exp` decodificado del JWT para ver la caducidad.
 
 ---
@@ -250,11 +250,11 @@ dotnet dev-certs https --trust
 4. **Acceso protegido**
    - Cada llamada a `/api/tasks` incluye header:
      `Authorization: Bearer <jwt>`.
-   - Si no hay token o es invalido → `401 Unauthorized`.
+   - Si no hay token o es inválido → `401 Unauthorized`.
 
 5. **Logout**
    - Se borra el token en el cliente.
-   - No se invalida en servidor (Iteracion 2).
+   - No se invalida en servidor (Iteración 2).
 
 ---
 
@@ -285,7 +285,7 @@ Ejemplo:
 ```
 
 ### `GET /api/tasks` (protegido)
-- `401 Unauthorized` si no hay token o es invalido.
+- `401 Unauthorized` si no hay token o es inválido.
 
 Ejemplo:
 ```json
@@ -321,7 +321,7 @@ Estas equivalencias sirven para orientarse si ya conoces Spring:
 - `Repository` en .NET → `@Repository` en Spring.
 - `DTO` en .NET → `DTO`/`Request`/`Response` en Spring.
 - `[Authorize]` en .NET → `@PreAuthorize` o seguridad por filtros en Spring.
-- `Program.cs` (configuracion) → `@Configuration` + `SecurityConfig` en Spring.
+- `Program.cs` (configuración) → `@Configuration` + `SecurityConfig` en Spring.
 - `appsettings.json` → `application.yml` / `application.properties`.
 - Middleware → Filters/Interceptors.
 
@@ -330,54 +330,54 @@ JWT:
 - Claims (`sub`, `role`) → claims/authorities en Spring Security.
 
 Nota:
-- En .NET se usa mucho inyeccion por constructor igual que en Spring.
+- En .NET se usa mucho inyección por constructor igual que en Spring.
 
 ---
 
-## Checklist (Iteracion 2)
+## Checklist (Iteración 2)
 
 ### Hecho
-- [x] Documento base de Iteracion 2 (objetivos, endpoints, modelo, JWT, errores).
+- [x] Documento base de Iteración 2 (objetivos, endpoints, modelo, JWT, errores).
 - [x] Casos de prueba de auth añadidos en `docs/04_API_TESTING.md`.
 - [x] Repositorio de usuarios + servicio de JWT base.
-- [x] Configuracion JWT en `Program.cs` y `appsettings.json`.
+- [x] Configuración JWT en `Program.cs` y `appsettings.json`.
 - [x] `AuthController` y proteccion de `/api/tasks`.
 - [x] Asociacion de `UserId` al crear tareas.
-- [x] Migracion EF (Users + UserId).
+- [x] Migración EF (Users + UserId).
 - [x] Tests de auth y proteccion de `/api/tasks`.
 - [x] Pruebas manuales documentadas (curl/httpie).
-- [x] Frontend minimo de auth integrado.
+- [x] Frontend mínimo de auth integrado.
 
 ### Estado
-- Iteracion 2 cerrada (backend + pruebas manuales + frontend minimo).
+- Iteración 2 cerrada (backend + pruebas manuales + frontend mínimo).
 
 ### Hecho (pendiente de posible ajuste)
-- [x] Ejemplo de configuracion JWT en `appsettings.json` y `Program.cs` (puede ajustarse al implementar).
+- [x] Ejemplo de configuración JWT en `appsettings.json` y `Program.cs` (puede ajustarse al implementar).
 
-### Por hacer (codigo)
-- [x] Crear entidad `User` y relacion con `TodoTask` (`UserId`).
+### Por hacer (código)
+- [x] Crear entidad `User` y relación con `TodoTask` (`UserId`).
 - [x] Crear DTOs de auth (`RegisterDto`, `LoginDto`, `AuthResponseDto`).
 - [x] Crear `IAuthService` y `AuthService`.
 - [x] Implementar hashing de password.
 - [x] Configurar JWT en `Program.cs` y `appsettings.json`.
 - [x] Proteger `/api/tasks` con `[Authorize]`.
 - [x] Asociar `UserId` al crear tareas.
-- [x] Crear migracion y aplicar en SQLite.
+- [x] Crear migración y aplicar en SQLite.
 
 ### Por hacer (tests)
 - [x] Tests de registro/login.
 - [x] Tests de acceso protegido a `/api/tasks`.
 
 ### Por hacer (frontend)
-- [x] UI minima para login/registro (panel integrado).
+- [x] UI mínima para login/registro (panel integrado).
 - [x] Guardar y enviar token JWT en `fetch()`.
 
-### Por hacer (documentacion)
+### Por hacer (documentación)
 - [ ] Revisar y ajustar ejemplos de config JWT si cambian nombres finales.
 
 ---
 
-## Pruebas minimas (manuales)
+## Pruebas mínimas (manuales)
 
 1. Registrar usuario → recibe JWT.
 2. Acceder a `/api/tasks` sin token → `401`.

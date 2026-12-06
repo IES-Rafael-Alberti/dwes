@@ -1,12 +1,18 @@
 # docs/04_API_TESTING.md
 
-## Pruebas de la API (Iteracion 1)
+> **Puerto**: los comandos usan `http://localhost:5241`, el puerto del perfil
+> `http` de `launchSettings.json` (`dotnet run` lo imprime al arrancar; si
+> arrancas con el perfil `https`, la URL segura es `https://localhost:7009` y
+> la HTTP sigue siendo `http://localhost:5241`).
+> Las credenciales de ejemplo usan `email` (obligatorio) y `password`.
+
+## Pruebas de la API (Iteración 1)
 
 ### Usando curl
 
 #### Crear tarea
 ```bash
-curl -X POST http://localhost:5000/api/tasks \
+curl -X POST http://localhost:5241/api/tasks \
   -H "Content-Type: application/json" \
   -d '{
     "title": "Primera tarea",
@@ -18,47 +24,47 @@ curl -X POST http://localhost:5000/api/tasks \
 
 #### Listar tareas
 ```bash
-curl http://localhost:5000/api/tasks
+curl http://localhost:5241/api/tasks
 ```
 
 #### Filtrar por estado
 ```bash
-curl "http://localhost:5000/api/tasks?status=Pending"
+curl "http://localhost:5241/api/tasks?status=Pending"
 ```
 
 #### Borrar tarea
 ```bash
-curl -X DELETE http://localhost:5000/api/tasks/1
+curl -X DELETE http://localhost:5241/api/tasks/1
 ```
 
 ### Usando httpie
 
 #### Crear tarea
 ```bash
-http POST :5000/api/tasks title="Tarea httpie" dueDate="2026-12-31T23:59:00Z" status=Pending
+http POST :5241/api/tasks title="Tarea httpie" dueDate="2026-12-31T23:59:00Z" status=Pending
 ```
 
 #### Listar tareas
 ```bash
-http GET :5000/api/tasks
+http GET :5241/api/tasks
 ```
 
 ### Casos de error a probar
-- Crear mas de 10 tareas `Pending` → `409 Conflict`.
+- Crear más de 10 tareas `Pending` → `409 Conflict`.
 - Acceder a una tarea inexistente → `404 Not Found`.
-- Enviar datos invalidos → `400 Bad Request`.
+- Enviar datos inválidos → `400 Bad Request`.
 
 ---
 
-## Pruebas de la API (Iteracion 2)
+## Pruebas de la API (Iteración 2)
 
-> Nota: requiere que la autenticacion JWT este implementada.
+> Nota: requiere que la autenticación JWT esté implementada.
 
 ### Usando curl
 
 #### Registro
 ```bash
-curl -X POST http://localhost:5000/api/auth/register \
+curl -X POST http://localhost:5241/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "username": "ana",
@@ -69,7 +75,7 @@ curl -X POST http://localhost:5000/api/auth/register \
 
 #### Login
 ```bash
-curl -X POST http://localhost:5000/api/auth/login \
+curl -X POST http://localhost:5241/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "email": "ana@example.com",
@@ -79,7 +85,7 @@ curl -X POST http://localhost:5000/api/auth/login \
 
 #### Acceso a tasks con token
 ```bash
-curl http://localhost:5000/api/tasks \
+curl http://localhost:5241/api/tasks \
   -H "Authorization: Bearer <jwt>"
 ```
 
@@ -87,17 +93,17 @@ curl http://localhost:5000/api/tasks \
 
 #### Registro
 ```bash
-http POST :5000/api/auth/register username=ana email=ana@example.com password=123456
+http POST :5241/api/auth/register username=ana email=ana@example.com password=123456
 ```
 
 #### Login
 ```bash
-http POST :5000/api/auth/login email=ana@example.com password=123456
+http POST :5241/api/auth/login email=ana@example.com password=123456
 ```
 
 #### Acceso a tasks con token
 ```bash
-http GET :5000/api/tasks "Authorization:Bearer <jwt>"
+http GET :5241/api/tasks "Authorization:Bearer <jwt>"
 ```
 
 ### Casos de error a probar
@@ -106,7 +112,7 @@ http GET :5000/api/tasks "Authorization:Bearer <jwt>"
 
 ---
 
-## Pruebas de la API (Iteracion 3)
+## Pruebas de la API (Iteración 3)
 
 > Nota: requiere dos usuarios autenticados (A y B).
 
@@ -114,7 +120,7 @@ http GET :5000/api/tasks "Authorization:Bearer <jwt>"
 
 #### 1) Usuario A crea una tarea
 ```bash
-curl -X POST http://localhost:5000/api/tasks \
+curl -X POST http://localhost:5241/api/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <jwt_usuario_A>" \
   -d '{
@@ -127,14 +133,14 @@ curl -X POST http://localhost:5000/api/tasks \
 
 #### 2) Usuario B intenta leer esa tarea
 ```bash
-curl http://localhost:5000/api/tasks/1 \
+curl http://localhost:5241/api/tasks/1 \
   -H "Authorization: Bearer <jwt_usuario_B>"
 ```
 Esperado: `403 Forbidden`.
 
 #### 3) Usuario A la edita
 ```bash
-curl -X PUT http://localhost:5000/api/tasks/1 \
+curl -X PUT http://localhost:5241/api/tasks/1 \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <jwt_usuario_A>" \
   -d '{
@@ -148,7 +154,7 @@ Esperado: `204 No Content`.
 
 #### 4) Usuario B intenta borrarla
 ```bash
-curl -X DELETE http://localhost:5000/api/tasks/1 \
+curl -X DELETE http://localhost:5241/api/tasks/1 \
   -H "Authorization: Bearer <jwt_usuario_B>"
 ```
 Esperado: `403 Forbidden`.
@@ -160,7 +166,7 @@ Esperado: `403 Forbidden`.
 
 ---
 
-## Pruebas de la API (Iteracion 4)
+## Pruebas de la API (Iteración 4)
 
 > Nota: requiere tokens de un `User`, un `Supervisor` y un `Admin`.
 
@@ -168,19 +174,19 @@ Esperado: `403 Forbidden`.
 
 #### 1) Supervisor lista todas las tareas
 ```bash
-curl http://localhost:5000/api/tasks \
+curl http://localhost:5241/api/tasks \
   -H "Authorization: Bearer <jwt_supervisor>"
 ```
 Esperado: ve tareas propias y ajenas.
 
 #### 2) Supervisor edita tarea ajena sin completar
 ```bash
-curl -X PUT http://localhost:5000/api/tasks/1 \
+curl -X PUT http://localhost:5241/api/tasks/1 \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <jwt_supervisor>" \
   -d '{
     "title": "Ajuste supervisor",
-    "description": "Edicion permitida",
+    "description": "Edición permitida",
     "dueDate": "2026-12-31T23:59:00Z",
     "status": "InProgress"
   }'
@@ -189,7 +195,7 @@ Esperado: `204 No Content`.
 
 #### 3) Supervisor intenta completar tarea ajena
 ```bash
-curl -X PUT http://localhost:5000/api/tasks/1 \
+curl -X PUT http://localhost:5241/api/tasks/1 \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <jwt_supervisor>" \
   -d '{
@@ -203,14 +209,14 @@ Esperado: `403 Forbidden`.
 
 #### 4) Supervisor intenta borrar tarea ajena
 ```bash
-curl -X DELETE http://localhost:5000/api/tasks/1 \
+curl -X DELETE http://localhost:5241/api/tasks/1 \
   -H "Authorization: Bearer <jwt_supervisor>"
 ```
 Esperado: `403 Forbidden`.
 
 #### 5) Admin borra tarea ajena
 ```bash
-curl -X DELETE http://localhost:5000/api/tasks/1 \
+curl -X DELETE http://localhost:5241/api/tasks/1 \
   -H "Authorization: Bearer <jwt_admin>"
 ```
 Esperado: `204 No Content`.

@@ -38,8 +38,8 @@ public class RecetasController : ControllerBase
     [HttpPost]
     public IActionResult Create([FromBody] CreateRecetaRequest request)
     {
-        // Autor simulado (más adelante: auth)
-        var autor = "demo";
+        // Usuario simulado mediante la cabecera X-User (más adelante: auth real)
+        var autor = GetUsuario();
         // Regla de negocio: título único por autor
         if (_repo.ExistsByAutorAndTitulo(autor, request.Titulo))
         {
@@ -60,12 +60,18 @@ public class RecetasController : ControllerBase
     [HttpPut("{id:long}")]
     public IActionResult Update(long id, [FromBody] UpdateRecetaRequest request)
     {
+        var usuario = GetUsuario();
+
         var existing = _repo.GetById(id);
         if (existing is null) return NotFound();
         if (existing.IsArchived)
         {
             return Conflict(new { error = "RECETA_HISTORICA", message = "La receta está en histórico y no se puede modificar." });
         }
+        if (!string.Equals(existing.Autor, usuario, StringComparison.OrdinalIgnoreCase))
+            // 403 directo: este proyecto no registra esquemas de autenticación,
+            // y Forbid() sin ellos lanza una excepción (500).
+            return StatusCode(StatusCodes.Status403Forbidden);
 
         request.Apply(existing);
 
@@ -85,7 +91,7 @@ public class RecetasController : ControllerBase
         if (receta is null) return NotFound();
 
         if (!string.Equals(receta.Autor, usuario, StringComparison.OrdinalIgnoreCase))
-            return Forbid();
+            return StatusCode(StatusCodes.Status403Forbidden);
 
         if (receta.IsArchived)
             return Conflict(new { error = "RECETA_HISTORICA", message = "La receta está en histórico y no puede borrarse." });
@@ -233,7 +239,7 @@ public class RecetasController : ControllerBase
         {
             CommentResult.Ok => NoContent(),
             CommentResult.NotFound => NotFound(),
-            CommentResult.Forbidden => Forbid(),
+            CommentResult.Forbidden => StatusCode(StatusCodes.Status403Forbidden),
             _ => StatusCode(500)
         };
     }
@@ -258,7 +264,7 @@ public class RecetasController : ControllerBase
         if (receta is null) return NotFound();
 
         if (!string.Equals(receta.Autor, usuario, StringComparison.OrdinalIgnoreCase))
-            return Forbid();
+            return StatusCode(StatusCodes.Status403Forbidden);
 
         var ok = _repo.DetachCopy(id, usuario);
         return ok ? NoContent() : StatusCode(500);

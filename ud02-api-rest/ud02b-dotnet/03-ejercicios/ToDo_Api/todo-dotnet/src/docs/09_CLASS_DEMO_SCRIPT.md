@@ -1,14 +1,14 @@
 # docs/09_CLASS_DEMO_SCRIPT.md
 
-## Guia de practica - Flujo completo API + Frontend
+## Guía de práctica - Flujo completo API + Frontend
 
 ### Objetivo
 Seguir un recorrido corto y ordenado para comprobar que:
 - la API funciona,
-- la autenticacion JWT funciona,
-- y las reglas de autorizacion (propiedad y roles) se cumplen.
+- la autenticación JWT funciona,
+- y las reglas de autorización (propiedad y roles) se cumplen.
 
-Duracion orientativa: 10-15 minutos.
+Duración orientativa: 10-15 minutos.
 
 ---
 
@@ -41,7 +41,7 @@ Resultado esperado:
 
 ## 3) Flujo en frontend (cliente HTTP real)
 
-1. Haz login desde el panel de autenticacion.
+1. Haz login desde el panel de autenticación.
 2. Activa `Usar token en requests`.
 3. Crea una tarea desde el formulario.
 4. Revisa panel de request:
@@ -55,14 +55,14 @@ Resultado esperado:
 
 ---
 
-## 4) Probar seguridad basica (`401` y `403`)
+## 4) Probar seguridad básica (`401` y `403`)
 
 1. Desactiva token y llama `GET /api/tasks`.
 - esperado: `401 Unauthorized`.
 2. Usa token de otro usuario sobre tarea ajena.
 - esperado: `403 Forbidden`.
 
-Interpretacion:
+Interpretación:
 - `401`: no autenticado.
 - `403`: autenticado, pero sin permiso.
 
@@ -94,7 +94,7 @@ dotnet test TodoApi.Tests/TodoApi.Tests.csproj --filter "FullyQualifiedName~Inte
 
 Resultado esperado:
 - tests unitarios en verde.
-- tests de integracion en verde.
+- tests de integración en verde.
 
 ---
 
@@ -103,5 +103,5 @@ Resultado esperado:
 - Captura de frontend con request/response.
 - Captura de Swagger con login correcto.
 - Salida de tests en verde.
-- Breve explicacion de un caso `401` y un caso `403`.
+- Breve explicación de un caso `401` y un caso `403`.
 

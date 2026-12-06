@@ -21,9 +21,9 @@ Controller → Service → Repository → EF Core (SQLite)
 
 ### Estado del proyecto
 - **Iteración 1**: Cerrada.
-- **Iteración 2**: Cerrada (JWT + auth + frontend minimo).
+- **Iteración 2**: Cerrada (JWT + auth + frontend mínimo).
 - **Iteración 3**: Cerrada (propiedad por usuario).
-- **Iteración 4**: Cerrada (roles + tests de integracion).
+- **Iteración 4**: Cerrada (roles + tests de integración).
 
 ### Cómo ejecutar
 ```bash
@@ -40,19 +40,13 @@ Abrir:
 dotnet test TodoApi.Tests/TodoApi.Tests.csproj
 ```
 
-Para tests de integracion:
+Para tests de integración:
 ```bash
 dotnet test TodoApi.Tests/TodoApi.Tests.csproj --filter "FullyQualifiedName~Integration"
 ```
 
-Guia especifica:
+Guía especifica:
 - `docs/08_INTEGRATION_TESTS_GUIDE.md`
-- `docs/09_CLASS_DEMO_SCRIPT.md` (practica guiada API + frontend + seguridad)
+- `docs/09_CLASS_DEMO_SCRIPT.md` (práctica guiada API + frontend + seguridad)
 
-### Despliegue AWS
-- `docs/10_AWS_DEPLOYMENT.md` (App Runner + ECR, paso a paso).
-- `docs/11_AWS_DEPLOYMENT_SIMPLIFIED.md` (guia simplificada para alumnado).
-- `docs/12_AWS_PRACTICE_ASSIGNMENT.md` (enunciado de la practica).
-- `docs/13_AWS_DELIVERY_TEMPLATE.md` (plantilla de entrega).
 
----
