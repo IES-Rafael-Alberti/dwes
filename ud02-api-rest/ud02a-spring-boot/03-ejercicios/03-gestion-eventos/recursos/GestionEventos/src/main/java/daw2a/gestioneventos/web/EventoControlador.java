@@ -36,7 +36,7 @@ public class EventoControlador {
     //@GetMapping
     //public ResponseEntity<Evento> obtener(@RequestParam(required = false) Long id,
     //                                      @RequestParam(required = false) String nombre)
-    //Le mejor solucíón sería tener nuestros dos endpoints separados, poniendo en el path
+    //Le mejor solución sería tener nuestros dos endpoints separados, poniendo en el path
     //por qué elemento buscamos
     //@GetMapping("/id/{id}")
     //public ResponseEntity<Evento> obtenerPorId(@PathVariable Long id) { ... }
@@ -48,7 +48,7 @@ public class EventoControlador {
         return ResponseEntity.ok(evento);
     }
 
-    //Para distinguir dos endpopints que sólo se diferencian por el tipo de parámetro
+    //Para distinguir dos endpoints que sólo se diferencian por el tipo de parámetro
     //Hay varias posibilidades una es usar una expresión regular
     @GetMapping("/nombre/{nombre}")
     public ResponseEntity<EventoResponseDTO> obtenEventoPorNombre(@PathVariable String nombre) {

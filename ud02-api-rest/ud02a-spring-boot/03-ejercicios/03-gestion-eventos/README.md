@@ -1,11 +1,13 @@
 # Ejercicio 03 — Seguridad JWT en API de Gestión de Eventos
 
-> **Primera toma de contacto:** por ahora solo se propone arrancar el starter,
-> ejecutar sus pruebas y explorar el listado paginado siguiendo el
-> [README del proyecto inicial](recursos/GestionEventos/README.md). No es una
-> entrega evaluable ni activa los requisitos de seguridad descritos abajo.
-> Para practicar cómo se conserva el historial y los datos al cambiar el
-> esquema, consulta la [guía de migraciones con Flyway](recursos/GestionEventos/MIGRACIONES-FLYWAY.md).
+> **Tarea activa y evaluable.** El mínimo es completar las **siete tareas** de
+> este documento. Lo que [el enunciado detallado](01-SeguridadJWT.md) marca como
+> *Recomendado* (lista persistente de tokens revocados, refresh tokens) es
+> ampliación: ayuda a entender el tema, pero no sustituye al mínimo. Para
+> practicar cómo se conserva el historial y los datos al cambiar el esquema,
+> consulta la [guía de migraciones con Flyway](recursos/GestionEventos/MIGRACIONES-FLYWAY.md).
+> El [README del proyecto inicial](recursos/GestionEventos/README.md) describe el
+> starter; sus avisos sobre seguridad pendiente son anteriores a esta tarea.
 
 ## Objetivo
 

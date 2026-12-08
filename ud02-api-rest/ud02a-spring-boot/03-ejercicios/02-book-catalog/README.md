@@ -4,6 +4,35 @@
 
 Construir una API REST para un catálogo de libros de forma incremental, aplicando TDD y buenas prácticas de diseño en Spring Boot. Cada entrega añade una capa de complejidad: desde un controlador que responde texto plano hasta una API completa con ResponseEntity, capa de servicios, manejo de excepciones y un `@RestControllerAdvice` global.
 
+## Hasta dónde es obligatorio llegar
+
+El corte se define por **entregas**, no por el número de sesiones de clase.
+Aunque el calendario se alargue o se acorte, el mínimo obligatorio no cambia:
+
+| Parte | ¿Obligatoria? |
+|---|---|
+| Entregas 1 a 6, cada una con su test semilla en verde y su commit `Entrega X: ...` | **Sí** |
+| Ampliación evaluable: pruebas MockMvc del contrato y justificación en el README | **Sí** |
+| Autenticación, roles, migraciones, base de datos y OpenAPI | No; se trabajan en Gestión de Eventos |
+
+La ampliación forma parte del mismo 20 % de UD2a: no es una séptima entrega ni
+una actividad con peso propio. La rúbrica valora las seis entregas completas
+como nivel excelente; entregar menos baja ese criterio aunque los tests de un
+checkpoint concreto estén en verde.
+
+Las sesiones de Battleship y las entregas de Book Catalog no se numeran igual:
+la **sesión 5 de Battleship explica el advice global**, que aquí corresponde a
+la **entrega 6**. Que falte o sobre una sesión no añade ni quita entregas.
+
+Lista de comprobación antes de entregar:
+
+- [ ] Existen los 6 commits, con el formato indicado y sin mezclar entregas.
+- [ ] Pasa la semilla de la entrega activa y siguen pasando los tests propios
+      de los comportamientos que continúan vigentes.
+- [ ] El README recoge ejemplos HTTP, decisiones del grupo y contribuciones.
+- [ ] Las pruebas MockMvc cubren verbos, códigos, `Location`, DTOs y errores.
+- [ ] La declaración de uso de IA está cumplimentada.
+
 ## Contenidos y Recursos
 
 Esta práctica se realizará **en grupo**, después de cerrar Mini Tasks individual.

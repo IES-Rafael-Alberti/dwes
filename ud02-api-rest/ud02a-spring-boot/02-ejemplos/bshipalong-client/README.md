@@ -7,6 +7,10 @@ operaciones; no hace falta utilizar los dos clientes a la vez.
 
 ## 1. Qué versión cubren
 
+> Para `aula/seguridad-07`, usa los [ejemplos de HTTPie con JWT](../battleship/docs/recursos/login-jwt/httpie.md)
+> o la [colección de Insomnia de seguridad](../battleship/docs/recursos/login-jwt/insomnia-bshipalong.json).
+> El script y la colección de esta carpeta son anteriores a la seguridad.
+
 **Checkpoint: 19 de noviembre de 2026.** La aplicación de aula `bshipAlong`
 escucha por defecto en `http://localhost:8080`, no exige autenticación y devuelve
 un **array** en `GET /api/games`. El único filtro HTTP actual es `status`.

@@ -46,6 +46,16 @@ ud00-previos/01-documentacion/Java/*.pdf
 ud01-introduccion-entorno-servidor/01-documentacion/*.pdf
 ud01-introduccion-entorno-servidor/01-documentacion/transparencias/*.pdf
 ud01-introduccion-entorno-servidor/01-documentacion/corta/*.pdf
+# Exportaciones locales de documentación UD02a (las fuentes están versionadas)
+/ud02-api-rest/ud02a-spring-boot/01-documentacion/01-fundamentos/01-introduccion-spring-boot.pdf
+/ud02-api-rest/ud02a-spring-boot/01-documentacion/03-pruebas/02-tdd-primeros-pasos.pdf
+/ud02-api-rest/ud02a-spring-boot/06-seguridad/Seguridad/GestBibliotecaPaP-API/02-persistencia/RupturaDeReferenciasCircularesSpringBoot.pdf
+/ud02-api-rest/ud02a-spring-boot/06-seguridad/Seguridad/GestBibliotecaPaP-API/02-persistencia/UnicidadCamposBDSpBoot.pdf
+/ud02-api-rest/ud02a-spring-boot/06-seguridad/Seguridad/GestBibliotecaPaP-API/03-validacion/ValidacionSPB.pdf
+/ud02-api-rest/ud02a-spring-boot/06-seguridad/Seguridad/GestBibliotecaPaP-API/04-enunciados/GestionBiblioteca.pdf
+# Paquetes locales de carpetas existentes
+/ud02-api-rest/ud02a-spring-boot/02-ejemplos/battleship/battleship-docs.zip
+/ud02-api-rest/ud02a-spring-boot/02-ejemplos/bshipalong-client.zip
 target/
 build/
 dist/

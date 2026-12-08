@@ -50,7 +50,7 @@ public class EventoServicio {
         if(eventoRepo.existsByNombre(dto.getNombre())){
             throw new EventoDuplicadoException(dto.getNombre());
         }
-        //Validiar si el organizador existe
+        //Validar si el organizador existe
         Organizador organizador = organizadorRepo.findById(dto.getOrganizadorId())
                 .orElseThrow(() -> new OrganizadorNotFoundException(dto.getOrganizadorId()));
         // Mapear DTO a entidad

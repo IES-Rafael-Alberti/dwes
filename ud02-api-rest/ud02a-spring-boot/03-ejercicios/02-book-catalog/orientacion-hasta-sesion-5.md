@@ -11,6 +11,8 @@ La práctica es **en grupo** y se empieza después de cerrar Mini Tasks individu
 El número de entrega de Book Catalog no es el número de sesión de Battleship:
 la **sesión 5 de Battleship explica el advice global**, que se aplica en la
 **entrega 6 de Book Catalog**. Esta orientación no abre una entrega adicional.
+El corte obligatorio y su lista de comprobación están en el
+[README de la práctica](README.md#hasta-dónde-es-obligatorio-llegar).
 
 ## Roadmap de las seis entregas
 

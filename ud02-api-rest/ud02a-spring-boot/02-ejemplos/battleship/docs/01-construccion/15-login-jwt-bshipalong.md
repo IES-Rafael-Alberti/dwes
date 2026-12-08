@@ -8,6 +8,11 @@ el servidor identifique quién hace la petición.
 Trabajamos sobre `bshipAlong`, no sobre el proyecto terminado `battleship`.
 Continúa después de la guía 13, con usuarios, roles y migración V5.
 
+Para crear cuentas sin usar el perfil `demo`, continúa después con la
+[guía 15a: registro de cuentas y pruebas HTTP](15a-registro-cuentas-bshipalong.md).
+La [guía 15b](15b-renovacion-y-logout-bshipalong.md) muestra la ampliación
+posterior de renovación y revocación sobre código terminado.
+
 ## Qué conseguiremos y qué no
 
 | Petición | Sin credencial | Con token válido |
@@ -645,6 +650,11 @@ petición correspondiente. No borres pruebas ni desactives seguridad para obtene
 un resultado verde.
 
 ## 12. Comprobación manual opcional
+
+Si ya tienes la aplicación arrancada y tu versión incluye `POST /auth/register`,
+puedes [crear una cuenta y probar el login con Insomnia o HTTPie](../recursos/login-jwt/httpie.md)
+sin cambiar de perfil. El mismo recurso incluye una carga de datos opcional en
+H2. Los pasos de abajo conservan la alternativa con `DemoAccountRunner`.
 
 Hazla **solo si el profesor confirma que el datasource activo es H2 aislado**.
 Los comandos siguientes son para una terminal Bash o Zsh de Linux con OpenSSL.

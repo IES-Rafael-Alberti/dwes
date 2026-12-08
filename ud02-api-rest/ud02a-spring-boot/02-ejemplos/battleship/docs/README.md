@@ -36,6 +36,10 @@ funcional (Boot 4.0.5); no se abre como punto de partida del code-along.
 - [Login y JWT en bshipAlong](01-construccion/15-login-jwt-bshipalong.md):
   credenciales, token y filtros; no implementa todavía permisos por rol ni
   privacidad multijugador.
+- [Registro de cuentas en bshipAlong](01-construccion/15a-registro-cuentas-bshipalong.md):
+  alta sin perfil `demo` y pruebas HTTP de registro, login y duplicados.
+- [Renovación y cierre de sesión en bshipAlong](01-construccion/15b-renovacion-y-logout-bshipalong.md):
+  demostración sobre código ya hecho, pruebas y comparación de alternativas.
 - [Refactor del login a `UserDetailsService`](01-construccion/15c-refactor-login-userdetails-bshipalong.md):
   continuación de la guía 15, sin requerir el registro ni la renovación.
 - Otros tramos posteriores: adaptación progresiva según el avance real del aula.
