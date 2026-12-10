@@ -37,11 +37,13 @@ funcional (Boot 4.0.5); no se abre como punto de partida del code-along.
   credenciales, token y filtros; no implementa todavía permisos por rol ni
   privacidad multijugador.
 - [Registro de cuentas en bshipAlong](01-construccion/15a-registro-cuentas-bshipalong.md):
-  alta sin perfil `demo` y pruebas HTTP de registro, login y duplicados.
+  corte histórico del alta sin perfil `demo`, login y duplicados.
 - [Renovación y cierre de sesión en bshipAlong](01-construccion/15b-renovacion-y-logout-bshipalong.md):
-  demostración sobre código ya hecho, pruebas y comparación de alternativas.
+  corte histórico para estudiar la renovación; la v1 publicada no usa refresh.
 - [Refactor del login a `UserDetailsService`](01-construccion/15c-refactor-login-userdetails-bshipalong.md):
   continuación de la guía 15, sin requerir el registro ni la renovación.
+- [Práctica de autorización por propietario](../../../03-ejercicios/practica-bshipalong-autorizacion.md):
+  partida nueva con dos cuentas e informe sobre quién puede modificar cada barco.
 - Otros tramos posteriores: adaptación progresiva según el avance real del aula.
 
 **Clientes para practicar:** [Peticiones de bshipAlong con HTTPie e Insomnia](../../bshipalong-client/README.md).
@@ -50,7 +52,8 @@ no presuponen autenticación ni que el listado ya esté paginado.
 
 **Tareas:** Mini Tasks es **individual**; después Book Catalog y Gestión de
 eventos son **en grupo**. Se trabaja una tarea cada vez y su avance se indica al
-final de cada sesión. Battleship es el code-along, no otra entrega.
+final de cada sesión. Battleship es el code-along; su práctica de cierre incluye
+un informe breve, separado de esas tareas.
 
 ## Material de referencia anterior
 

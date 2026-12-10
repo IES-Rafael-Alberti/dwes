@@ -1,0 +1,326 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-01T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "wrk_bship_login",
+      "parentId": null,
+      "_type": "workspace",
+      "scope": "collection",
+      "name": "bshipAlong — aula seguridad 07"
+    },
+    {
+      "_id": "env_bship_login",
+      "parentId": "wrk_bship_login",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://127.0.0.1:8080",
+        "player_username": "",
+        "player_password": "",
+        "player_token": "",
+        "admin_username": "",
+        "admin_password": "",
+        "admin_token": "",
+        "game_id": ""
+      }
+    },
+    {
+      "_id": "req_bship_register",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -100,
+      "name": "00 · Registrar cuenta → 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/register",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"{{ _.player_username }}\",\"password\":\"{{ _.player_password }}\"}"
+      }
+    },
+    {
+      "_id": "req_bship_register_duplicate",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -98,
+      "name": "00b · Repetir el alta → 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/register",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"{{ _.player_username }}\",\"password\":\"{{ _.player_password }}\"}"
+      }
+    },
+    {
+      "_id": "req_bship_register_invalid",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -96,
+      "name": "00c · Alta sin contraseña → 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/register",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"{{ _.player_username }}\"}"
+      }
+    },
+    {
+      "_id": "req_bship_public",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -90,
+      "name": "01 · Listar partidas sin token → 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/games?page=0&size=2"
+    },
+    {
+      "_id": "req_bship_detail",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -80,
+      "name": "02 · Detalle de partida sin token → 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}"
+    },
+    {
+      "_id": "req_bship_missing",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -70,
+      "name": "03 · Identidad sin token → 401",
+      "method": "GET",
+      "url": "{{ _.base_url }}/auth/me"
+    },
+    {
+      "_id": "req_bship_wrong",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -60,
+      "name": "04 · Login rechazado → 401",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"no-such-demo-user\",\"password\":\"wrong-demo-password\"}"
+      }
+    },
+    {
+      "_id": "req_bship_login",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -50,
+      "name": "05 · Login válido → 200",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"{{ _.player_username }}\",\"password\":\"{{ _.player_password }}\"}"
+      }
+    },
+    {
+      "_id": "req_bship_me",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -40,
+      "name": "06 · Identidad con token → 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/auth/me",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.player_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_bship_create_noauth",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -30,
+      "name": "07 · Crear partida sin token → 401",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/games",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"boardSize\":10}"
+      }
+    },
+    {
+      "_id": "req_bship_create",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -20,
+      "name": "08 · Crear partida con token → 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/games",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.player_token }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"boardSize\":10}"
+      }
+    },
+    {
+      "_id": "req_bship_logout",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": -10,
+      "name": "09 · Logout PLAYER con su token → 204",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/logout",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.player_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_bship_revoked",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": 0,
+      "name": "10 · Identidad con token revocado → 401",
+      "method": "GET",
+      "url": "{{ _.base_url }}/auth/me",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.player_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_bship_login_again",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": 10,
+      "name": "11 · Login PLAYER de nuevo → 200",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"{{ _.player_username }}\",\"password\":\"{{ _.player_password }}\"}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_bship_admin_login",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": 20,
+      "name": "12 · Login ADMIN → 200",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"{{ _.admin_username }}\",\"password\":\"{{ _.admin_password }}\"}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_bship_delete_noauth",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": 30,
+      "name": "13 · Cancelar sin token → 401",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}"
+    },
+    {
+      "_id": "req_bship_delete_player",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": 40,
+      "name": "14 · Cancelar como PLAYER → 403",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.player_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_bship_delete_admin",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": 50,
+      "name": "15 · Cancelar partida local desechable como ADMIN → 204",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.admin_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_bship_deleted",
+      "parentId": "wrk_bship_login",
+      "_type": "request",
+      "metaSortKey": 60,
+      "name": "16 · Consultar partida cancelada → 404",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/games/{{ _.game_id }}"
+    }
+  ]
+}

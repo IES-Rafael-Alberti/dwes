@@ -4,6 +4,13 @@
 > **qué vamos a ver**: el tablero por jugador ya implementado en el proyecto de
 > aula. El profesor **muestra el código terminado**; no se escribe en directo
 > por falta de tiempo. Después, tramo de práctica.
+>
+> **Nota de alcance:** esta ficha es una fotografía de V9/V10, no el contrato
+> actual de privacidad. La ampliación posterior protege lecturas y ediciones por
+> propietario y bloquea `join` en partidas heredadas sin dueño. El corte
+> `cf09a6f` ya está publicado en `bshipAlong`; consulta su
+> [guía de tableros y privacidad](https://github.com/IES-Rafael-Alberti/bshipAlong/blob/cf09a6f/docs/guia-tableros-y-privacidad.md)
+> o sigue la [práctica de autorización](../../../../03-ejercicios/practica-bshipalong-autorizacion.md).
 
 ## Dónde partimos
 

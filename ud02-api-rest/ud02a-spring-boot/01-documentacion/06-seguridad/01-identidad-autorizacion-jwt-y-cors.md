@@ -1,5 +1,8 @@
 # Identidad, autorización, JWT y CORS en una API
 
+Para dudas concretas sobre el código de aula, consulta el
+[FAQ de CORS, JWT y roles en bshipAlong](02-faq-cors-jwt-y-roles-bshipalong.md).
+
 Este documento prepara el trabajo de seguridad de `bshipAlong`. Primero aclara
 qué problema resuelve cada pieza y qué se debe comprobar. El código y las pruebas
 del proyecto deben acompañarlo: leer estas explicaciones no activa la seguridad.

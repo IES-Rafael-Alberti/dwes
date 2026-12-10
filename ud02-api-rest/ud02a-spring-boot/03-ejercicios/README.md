@@ -19,3 +19,9 @@ cada ejercicio aporta una evidencia evaluable concreta.
 
 La [guía de evaluación](../EVALUACION.md) reúne las ponderaciones publicadas y
 la cobertura de criterios.
+
+## Práctica de cierre de Battleship
+
+- [Autorización por propietario en bshipAlong](practica-bshipalong-autorizacion.md):
+  partida con dos cuentas e informe breve. Esta práctica no tiene una
+  ponderación publicada en la tabla anterior.
